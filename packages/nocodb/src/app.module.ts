@@ -26,6 +26,7 @@ import { PerfScopeMiddleware } from '~/middlewares/perf-scope.middleware';
 import { isPerfEnabled } from '~/helpers/perf/perfTripwires';
 import { OAuthModule } from '~/modules/oauth/oauth.module';
 import { backendRouteExcludePatterns } from '~/utils/backend-route-prefixes';
+import { SearchIndexLifecycle } from '~/db/search/searchIndexLifecycle';
 
 export const ceModuleConfig = {
   imports: [
@@ -55,6 +56,7 @@ export const ceModuleConfig = {
       useClass: ExtractIdsMiddleware,
     },
     GuiMiddleware,
+    SearchIndexLifecycle,
   ],
 };
 

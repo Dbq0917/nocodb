@@ -568,7 +568,7 @@ export class DataImportProcessor {
     );
 
     // Rows stay searchable through their marks; indexed once, after the import.
-    const releaseSearchIndex = searchIndexQueue.hold(context, model.id);
+    const releaseSearchIndex = await searchIndexQueue.hold(context, model.id);
     const stats = await this.streamSheetData({
       context,
       baseId,
